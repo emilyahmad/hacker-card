@@ -1,4 +1,4 @@
-# October 17: Idea & Project Setup (1hr 40m)
+# October 17: Idea & Project Setup (1h 40m)
 
 Some inspo:
 ![hackaday](https://hackaday.com/wp-content/uploads/2019/12/linuxcard_feat.jpg?w=600&h=450)
@@ -35,7 +35,7 @@ Height: 50.8mm
 Radius: 4mm
 
 I want the design to be similar to this:
-![mockup](/images/mockup.png)
+![mockup](https://raw.githubusercontent.com/emilyahmad/hacker-card/main/images/mockup.png)
 The front, with my information and LinkedIn qr code, and the back 14 red LEDs oriented to be a heart and the NFC chip. I'll add cute symbols on the silkscreen layer around the sides of the board.
 
 I'll look for an NFC chip that can harvest more power. Instead of a timer, counter and decoder I'll use an MCU.
@@ -47,13 +47,13 @@ Capacitor on VOUT	Value set by the chip’s datasheet or app note (for the NT3H2
 14 red LEDs	Red has the lowest Vf, which matters at about 2 V
 14 resistors (one per LED)	Limits each LED to about 1-2 mA
 
-# October 28: Started Schematic (42 m)
+# October 28: Started Schematic (42m)
 
 I think the heart is going to be too cutesy, I'll stick with the NFC and one amber LED.
 To recap, we're just using the [suggested NFC chip](https://jlcpcb.com/partdetail/NxpSemicon-NT3H2111W0FHKH/C710403) and one [amber LED](https://jlcpcb.com/parts/2nd/Optoelectronics/LED_Indication_Discrete_71), we can use the built in 0603 LED in KiCad to represent it. I'll just use the LED symbol and ```LED_SMD:LED_0603_1608Metric``` footprint
 
 looking at the datasheet
-![polarity](/images/polarity-led.png)
+![polarity](https://raw.githubusercontent.com/emilyahmad/hacker-card/main/images/polarity-led.png)
 the footprint should be representative
 
 nevermind, the ideal part for this is SML-311DTT86, [this orange LED](https://jlcpcb.com/partdetail/ROHMSemicon-SML311DTT86/C84984) with a better Vf range. Now I'll figure out which antenna to use. The one used is user created in EasyEDA, its 25 x 48mm. I may grab the EasyEda part and run it through [this tool](https://github.com/uPesy/easyeda2kicad.py) that will convert it to a format that works in KiCad.
@@ -87,7 +87,7 @@ There's [this tool](https://kbeckmann.github.io/nfc-antenna-generator/) for gene
 Looking at [Nathan's](https://github.com/marcuslechner/PCBA_Business_Card) cybercard, he's using the same antenna so I can just grab the symbol and footprint from him. Ok I guess we add the existing NFC antenna symbol & put the custom footprint. Wait I don't think that works, I'll just add his .sym file as an additional one in my KiCad library. For some reason only the LED & NFC controller are in the sym file?
 
 <div align="center">
-    <img src="images/grabbing-antenna.png" width=65%>
+    <img src="https://raw.githubusercontent.com/emilyahmad/hacker-card/main/images/grabbing-antenna.png" width=65%>
     <br>
     <sub>Open footprint/symbol editor then copy into the file you need</sub>
 </div>
@@ -95,12 +95,12 @@ Looking at [Nathan's](https://github.com/marcuslechner/PCBA_Business_Card) cyber
 
 I talked to someone at my makerspace and they showed me you can just edit the footprints/symbols and you can copy them into your own project, I tried it and it worked, so I'll finish that up.
 
-# December 11: More
+# December 11: Finishing schem & starting PCB (54m)
 The guy from my makerspace emphasized my board thickness and dielectric qualities should be super similar to the board I'm taking the antenna from, so I'll look into this, but considering he also got the antenna from the guide then I should be okay as long as I follow it closely as well.
 
 Some progress..
 <div align="center">
-    <img src="images/schem-done.png" width=50%>
+    <img src="https://raw.githubusercontent.com/emilyahmad/hacker-card/main/images/schem-done.png" width=50%>
     <br>
     <sub>Schematic done</sub>
 </div>
@@ -108,7 +108,7 @@ Some progress..
 Also footprint assignments are not that hard, the LCSC parts are identified so it's just the type of part ex. capacitor/resistor, using the way KiCad formats footprint assignments, then their size like 0603, and SMD, THT, handsoldered/whatever method.
 <br>
 <div align="center">
-    <img src="images/footprint-assignments.png" width=75%>
+    <img src="https://raw.githubusercontent.com/emilyahmad/hacker-card/main/images/footprint-assignments.png" width=75%>
     <br>
 </div>
 
@@ -123,4 +123,41 @@ A passive pin can act as input or output, unspecified has no assigned electrical
 
 PCB time! I'll follow the jam's guide closely as the dimensions and other qualities have to match super precisely if we're using the same antenna.
 
-Hm, everything else looks good but the antenna doesn't seem to be connected to anything on the PCB, there's no wires wanting to connect.. it looks like this was happening in Nathan's PCB too so I guess I can still connect the antenna?
+Hm, everything else looks good but the antenna doesn't seem to be connected to anything on the PCB, there's no wires wanting to connect.. it looks like this was happening in Nathan's PCB too so I guess I can still connect the antenna? Nevermind his LB connects to the antenna fine. Maybe it's because I specified the electrical type? Hm, changing back to "unspecified" didn't help. Actually, when I delete his traces then try tracing again, it won't let me, he's tracing them somehow else.
+
+It's been like 10 hours/I'm back, trying to figure out how to connect the LB pin to the antenna. I had Claude look at the CyberCard project and this project and help diagnose what was happening, it's suggesting I renumber the antenna footprint's pads from PS2 and PS1 to 1 and 2 respectively. Yay it worked! Now I'll add the silkscreens and place the LED.
+
+Used [this website](https://research.swtch.com/qr/draw/) to generate a qr code.
+
+<div align="center">
+    <img src="https://raw.githubusercontent.com/emilyahmad/hacker-card/main/images/v2.png" width=35%>
+    <img src="https://raw.githubusercontent.com/emilyahmad/hacker-card/main/images/v1.png" width=35.68%>
+    <br>
+    <sub>I've added some silkscreens & here it is. I want to see what it could look like if I wired up the city skyline instead of having a silkscreen.</sub>
+</div>
+<br>
+
+<div align="center">
+    <img src="https://raw.githubusercontent.com/emilyahmad/hacker-card/main/images/v3.png" width=50%>
+    <br>
+    <sub>Claude replaced city skyline silkscreen with routing.</sub>
+</div>
+<br>
+Now I'm brainstorming some ideas for the back of the card. I might just do a photo of me, either a silkscreen or the same routing style. I'll go on pinterest to see creative pcbs too.
+
+<div align="center">
+    <img src="https://raw.githubusercontent.com/emilyahmad/hacker-card/main/images/v3-back.png" width=50%>
+    <br>
+    <sub>I just decided to go with a simple silkscreen (the one I used as an outline for the decorative traces on the front side), my name, and the sparkles to cover/have a cool effect for the via from the NFC controller.</sub>
+</div>
+<br>
+
+Because of how I imported the NFC antenna, we're going to have to ignore some of the DRC errors (track dangling). Woah it looks so nice, just need to decide between white and black. I'll probably do black so the yellow LED looks better. Red/blue/purple would be really cool if I got to a university with those colors in the future.
+
+<div align="center">
+    <img src="https://raw.githubusercontent.com/emilyahmad/hacker-card/main/images/white-or-black.png" width=50%>
+    <br>
+</div>
+<br>
+
+Hm one of my sisters likes the white one, especially the silkscreen on the back, and the other one likes the "dark mode" one.. but I'm not sure if the yellow LED will look nice on the front..

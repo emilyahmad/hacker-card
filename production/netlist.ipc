@@ -1,0 +1,28 @@
+P  JOB   hacker-card                                                            
+P  CODE  00                                                                     
+P  UNITS CUST 0                                                                 
+P  arrayDim   N                                                                 
+P  VER   IPC-D-356A                                                             
+P  IMAGE PRIMARY                                                                
+P  NNAMEM0000 unconnected-(U1-FD-Pad4)                                          
+P  NNAMEM0001 unconnected-(U1-SCL-Pad3)                                         
+P  NNAMEM0002 unconnected-(U1-SDA-Pad5)                                         
+P  NNAMEM0003 unconnected-(U1-VCC-Pad6)                                         
+327M0000            U1    -4          A01X+043356Y-023293X0157Y0087R000 S2      
+327M0001            U1    -3          A01X+043396Y-023057X0157Y0087R090 S2      
+327M0002            U1    -5          A01X+043396Y-023530X0157Y0087R090 S2      
+327M0003            U1    -6          A01X+043593Y-023530X0157Y0087R090 S2      
+327NET-(LED1-+)     R1    -1          A01X+041809Y-024181X0315Y0374R270 S2      
+327NET-(LED1-+)     LED1  -1          A01X+030382Y-026723X0384Y0551R270 S2      
+327NET-(LED1--)     LED1  -2          A01X+030382Y-025985X0384Y0551R270 S2      
+327NET-(LED1--)     U1    -2          A01X+043593Y-023057X0157Y0087R090 S2      
+327NET-(LED1--)     C1    -2          A01X+042616Y-023551X0354Y0374R270 S2      
+317NET-(U1-LA)      VIA        MD0118PA00X+044189Y-022728X0236Y0000R000 S3      
+317NET-(U1-LA)      L1    -1    D0118PA00X+046648Y-023213X0318Y0318R270 S0      
+327NET-(U1-LA)      U1    -1          A01X+043789Y-023057X0157Y0110R090 S2      
+327NET-(U1-LB)      L1    -2          A01X+044736Y-023713X0512Y0118R180 S2      
+327NET-(U1-LB)      U1    -8          A01X+043829Y-023293X0157Y0087R000 S2      
+327NET-(U1-VOUT)    R1    -2          A01X+041809Y-023531X0315Y0374R270 S2      
+327NET-(U1-VOUT)    U1    -7          A01X+043789Y-023530X0157Y0087R090 S2      
+327NET-(U1-VOUT)    C1    -1          A01X+042616Y-024161X0354Y0374R270 S2      
+999                                                                             
