@@ -161,3 +161,5 @@ Because of how I imported the NFC antenna, we're going to have to ignore some of
 <br>
 
 Hm one of my sisters likes the white one, especially the silkscreen on the back, and the other one likes the "dark mode" one.. but I'm not sure if the yellow LED will look nice on the front..
+
+Waiting to receive the cards and flash them with A2:03:E1:10:6D:00,A2:04:03:04:D8:00,A2:05:00:00:FE:00
