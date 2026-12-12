@@ -40,5 +40,3 @@ I used [this jam](https://jams.hackclub.com/jam/hacker-card) from Hack Club and 
 | R1 | 0603 | 1 | 47 Ω | C23182 | ~$0.002 |
 | U1 | XQFN-8_L1.6-W1.6-P0.50-BL_NT3H2111W0FHKH | 1 | NT3H2111W0FHKH | C710403 | ~$0.66 |
 | PCB | Custom card outline | 1 | Hacker card PCB | | $4.00 |
-
-<sub>Component prices are approximate LCSC listings at low quantity (the NFC chip is the 5+ unit price) and change with stock; I couldn't find a price for the LED yet.</sub>
