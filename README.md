@@ -7,19 +7,6 @@ A PCB hacker card with an LED that lights up when users tap the card. This would
     <br>
 </div>
 <br>
-
-<table align="center">
-    <tr>
-        <th>Schematic</th>
-        <th>PCB</th>
-    </tr>
-    <tr>
-        <td><img src="https://raw.githubusercontent.com/emilyahmad/hacker-card/main/images/schem-done.png"></td>
-        <td><img src="https://raw.githubusercontent.com/emilyahmad/hacker-card/main/images/pcb-done.png"></td>
-    </tr>
-</table>
-<br>
-
 <div align="center">
     <img src="https://raw.githubusercontent.com/emilyahmad/hacker-card/main/images/render-front.png" width=35%>
     <img src="https://raw.githubusercontent.com/emilyahmad/hacker-card/main/images/render-back.png" width=45%>
@@ -41,6 +28,17 @@ Rather than just a simple silkscreen on the front and back of the PCB, I thought
 I feel like there's still not a great way of exchanging information, especially in professional manners. Even Apple's NameDrop is kind of awkard, but NFC cards feel pretty natural, so I was tempted to make my own NFC business card. Designing the PCB was relatively simple, as it really only consists of a few components: the NFC controller, antenna, and an LED. I'm pretty excited to start using this and hopefully handing some out, I want an excuse to make a new version better tailored to the college I attend/whatever I end up doing next.
 
 I used [this jam](https://jams.hackclub.com/jam/hacker-card) from Hack Club and Nathan's [CyberCard](https://github.com/notaroomba/cybercard/tree/main) for guidance and inspiration.
+
+<table align="center">
+    <tr>
+        <th>Schematic</th>
+        <th>PCB</th>
+    </tr>
+    <tr>
+        <td><img src="https://raw.githubusercontent.com/emilyahmad/hacker-card/main/images/schem-done.png"></td>
+        <td><img src="https://raw.githubusercontent.com/emilyahmad/hacker-card/main/images/pcb-done.png"></td>
+    </tr>
+</table>
 
 #### Bill of Materials
 
