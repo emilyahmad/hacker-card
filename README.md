@@ -8,6 +8,18 @@ A PCB hacker card with an LED that lights up when users tap the card. This would
 </div>
 <br>
 
+<table align="center">
+    <tr>
+        <th>Schematic</th>
+        <th>PCB</th>
+    </tr>
+    <tr>
+        <td><img src="https://raw.githubusercontent.com/emilyahmad/hacker-card/main/images/schem-done.png"></td>
+        <td><img src="https://raw.githubusercontent.com/emilyahmad/hacker-card/main/images/pcb-done.png"></td>
+    </tr>
+</table>
+<br>
+
 <div align="center">
     <img src="https://raw.githubusercontent.com/emilyahmad/hacker-card/main/images/render-front.png" width=35%>
     <img src="https://raw.githubusercontent.com/emilyahmad/hacker-card/main/images/render-back.png" width=45%>

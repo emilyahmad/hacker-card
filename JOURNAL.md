@@ -95,7 +95,7 @@ Looking at [Nathan's](https://github.com/marcuslechner/PCBA_Business_Card) cyber
 
 I talked to someone at my makerspace and they showed me you can just edit the footprints/symbols and you can copy them into your own project, I tried it and it worked, so I'll finish that up.
 
-# December 11: Finishing schem & starting PCB (54m)
+# December 11: Finishing schem & starting PCB (1h 33m)
 The guy from my makerspace emphasized my board thickness and dielectric qualities should be super similar to the board I'm taking the antenna from, so I'll look into this, but considering he also got the antenna from the guide then I should be okay as long as I follow it closely as well.
 
 Some progress..

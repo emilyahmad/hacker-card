@@ -530,8 +530,8 @@
       "netlist": "",
       "plot": "",
       "specctra_dsn": "",
-      "step": "",
-      "vrml": ""
+      "step": "../../../../../Desktop/hacker-card.glb",
+      "vrml": "../../../../../Desktop/hacker-card.wrl"
     },
     "page_layout_descr_file": ""
   },
